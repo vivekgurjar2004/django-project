@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="mb-4">
+    Vendor Dashboard
+</h1>
+
+<div class="row">
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm mb-3">
+            <div class="card-body">
+                <h3>{{ total_products }}</h3>
+                <p>Total Products</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm mb-3">
+            <div class="card-body">
+                <h3>{{ total_orders }}</h3>
+                <p>Total Orders</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm mb-3">
+            <div class="card-body">
+                <h3>₹{{ total_revenue }}</h3>
+                <p>Total Revenue</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm mb-3 border-danger">
+            <div class="card-body">
+                <h3>{{ low_stock_count }}</h3>
+                <p>Low Stock Products</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<h3 class="mt-4">
+    Recent Orders
+</h3>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Order</th>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Price</th>
+    </tr>
+
+    {% for item in recent_orders %}
+
+    <tr>
+        <td>#{{ item.order.id }}</td>
+        <td>{{ item.product_name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₹{{ item.price }}</td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="4">
+            No Orders Yet
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row">
+
+    <div class="col-md-6">
+
+        {% if product.image %}
+
+            <img
+                src="{{ product.image.url }}"
+                class="img-fluid rounded shadow">
+
+        {% endif %}
+
+    </div>
+
+    <div class="col-md-6">
+
+        <h1>
+            {{ product.name }}
+        </h1>
+
+        <h3 class="text-success">
+            ₹{{ product.price }}
+        </h3>
+
+        <p>
+            {{ product.description }}
+        </p>
+
+        <p>
+            <strong>Category:</strong>
+            {{ product.category }}
+        </p>
+
+        <p>
+            <strong>Average Rating:</strong>
+
+            {% if average_rating %}
+                ⭐ {{ average_rating }}/5
+            {% else %}
+                No Ratings Yet
+            {% endif %}
+        </p>
+
+        {% if product.stock > 0 %}
+
+            <span class="badge bg-success">
+                In Stock ({{ product.stock }})
+            </span>
+
+        {% else %}
+
+            <span class="badge bg-danger">
+                Out Of Stock
+            </span>
+
+        {% endif %}
+
+        <br><br>
+
+        {% if product.stock > 0 %}
+
+            <a
+                href="{% url 'add-to-cart' product.id %}"
+                class="btn btn-success">
+
+                Add To Cart
+
+            </a>
+
+        {% endif %}
+
+        <a
+            href="{% url 'add-to-wishlist' product.id %}"
+            class="btn btn-outline-danger">
+
+            ❤️ Wishlist
+
+        </a>
+
+    </div>
+
+</div>
+
+<hr class="my-5">
+
+<h3>
+    Write a Review
+</h3>
+
+{% if request.user.is_authenticated %}
+
+<form
+    method="POST"
+    action="{% url 'add-review' product.id %}">
+
+    {% csrf_token %}
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Rating
+        </label>
+
+        <select
+            name="rating"
+            class="form-control">
+
+            <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+            <option value="4">⭐⭐⭐⭐ (4)</option>
+            <option value="3">⭐⭐⭐ (3)</option>
+            <option value="2">⭐⭐ (2)</option>
+            <option value="1">⭐ (1)</option>
+
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Comment
+        </label>
+
+        <textarea
+            name="comment"
+            rows="4"
+            class="form-control"></textarea>
+
+    </div>
+
+    <button
+        type="submit"
+        class="btn btn-primary">
+
+        Submit Review
+
+    </button>
+
+</form>
+
+{% else %}
+
+<div class="alert alert-warning">
+
+    Please login to write a review.
+
+</div>
+
+{% endif %}
+
+<hr class="my-5">
+
+<h3>
+    Customer Reviews
+</h3>
+
+{% for review in reviews %}
+
+<div class="card mb-3">
+
+    <div class="card-body">
+
+        <h5>
+
+            {{ review.user.username }}
+
+            <span class="text-warning">
+
+                {% for i in "12345" %}
+
+                    {% if forloop.counter <= review.rating %}
+                        ⭐
+                    {% endif %}
+
+                {% endfor %}
+
+            </span>
+
+        </h5>
+
+        <p>
+
+            {{ review.comment }}
+
+        </p>
+
+        <small class="text-muted">
+
+            {{ review.created_at }}
+
+        </small>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<div class="alert alert-info">
+
+    No reviews yet.
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

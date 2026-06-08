@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="success-wrap">
+
+    <div class="success-card">
+
+        <div class="icon">🎉</div>
+
+        <h1>Order Placed Successfully</h1>
+
+        <p class="sub">Thank you for your purchase!</p>
+
+        <div class="info-box">
+            <p><strong>Order ID:</strong> #{{ order.id }}</p>
+            <p><strong>Total:</strong> ₹{{ order.total_price }}</p>
+        </div>
+
+        <a href="{% url 'product-list' %}" class="btn-shop">
+            Continue Shopping
+        </a>
+
+    </div>
+
+</div>
+
+<style>
+
+/* BACKGROUND */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e0eafc, #cfdef3);
+}
+
+/* CENTER WRAPPER */
+.success-wrap {
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 3D CARD */
+.success-card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 18px;
+    text-align: center;
+    width: 380px;
+
+    box-shadow:
+        0 15px 30px rgba(0,0,0,0.15),
+        0 8px 10px rgba(0,0,0,0.1);
+
+    transform: perspective(1000px) rotateX(3deg);
+    transition: 0.3s ease;
+}
+
+/* hover lift */
+.success-card:hover {
+    transform: perspective(1000px) rotateX(0deg) translateY(-6px);
+}
+
+/* ICON */
+.icon {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+/* TITLE */
+h1 {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* SUB TEXT */
+.sub {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* INFO BOX */
+.info-box {
+    background: #f5f5f5;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+/* BUTTON */
+.btn-shop {
+    display: inline-block;
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #111, #333);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* hover */
+.btn-shop:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+</style>
+
+{% endblock %}

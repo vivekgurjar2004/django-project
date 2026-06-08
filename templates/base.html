@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketplace</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #6366f1;
+    --secondary: #8b5cf6;
+    --dark: #051d52;
+    --soft-bg: #f4f7fb;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, rgba(99,102,241,.25), transparent 30%),
+        radial-gradient(circle at top right, rgba(139,92,246,.22), transparent 30%),
+        linear-gradient(135deg, #eef2ff, #f8fafc);
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* Navbar */
+.navbar {
+    background: rgba(17, 24, 39, 0.92) !important;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 12px 35px rgba(0,0,0,.22);
+    padding: 14px 0;
+}
+
+.navbar-brand {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: .5px;
+    background: linear-gradient(90deg, #fff, #c7d2fe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.navbar .container {
+    gap: 15px;
+}
+
+.navbar .d-flex {
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border-radius: 999px;
+    font-weight: 600;
+    padding: 8px 16px;
+    transition: all .25s ease;
+    border-width: 1.5px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0,0,0,.18);
+}
+
+.btn-warning {
+    color: #111827;
+}
+
+.text-white {
+    background: rgba(255,255,255,.12);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+/* Content card */
+.container.mt-4 {
+    background: rgba(255,255,255,.88);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 28px;
+    padding: 32px;
+    box-shadow: 0 25px 60px rgba(15,23,42,.12);
+    animation: fadeUp .5s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Alerts */
+.alert {
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(0,0,0,.1);
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(135deg, #0f172a, #111827) !important;
+    color: #cbd5e1;
+    letter-spacing: .4px;
+    box-shadow: 0 -10px 30px rgba(0,0,0,.12);
+}
+
+/* Links */
+a {
+    text-decoration: none;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .navbar .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .navbar .d-flex {
+        width: 100%;
+    }
+
+    .navbar .btn,
+    .navbar form,
+    .navbar form button {
+        width: 100%;
+    }
+
+    .text-white {
+        width: 100%;
+        text-align: center;
+        margin: 6px 0 !important;
+    }
+
+    .container.mt-4 {
+        padding: 20px;
+        border-radius: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'home' %}">
+            🛍️ Marketplace
+        </a>
+
+        <div class="d-flex align-items-center">
+            <a href="{% url 'product-list' %}" class="btn btn-outline-light">Shop</a>
+            <a href="{% url 'cart' %}" class="btn btn-warning">Cart</a>
+            
+            <a href="{% url 'wishlist' %}" class="btn btn-outline-danger">❤️ Wishlist</a>
+
+            {% if request.user.is_authenticated %}
+
+                <a href="{% url 'my-orders' %}" class="btn btn-outline-info">My Orders</a>
+
+                <span class="text-white">
+                    👋 {{ request.user.username }}
+                </span>
+
+                {% if request.user.role == 'customer' %}
+                    <a href="{% url 'customer-dashboard' %}" class="btn btn-info">Dashboard</a>
+                {% endif %}
+
+                {% if request.user.role == 'vendor' %}
+                    <a href="{% url 'vendor-dashboard' %}" class="btn btn-warning">Vendor Dashboard</a>
+                    <a href="{% url 'my-products' %}" class="btn btn-outline-warning">My Products</a>
+                    <a href="{% url 'create-product' %}" class="btn btn-success">Add Product</a>
+                {% endif %}
+
+                {% if request.user.is_superuser %}
+                    <a href="/admin/" class="btn btn-secondary">Admin Panel</a>
+                {% endif %}
+
+                <form method="post" action="{% url 'logout' %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Logout</button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}" class="btn btn-success">Login</a>
+                <a href="{% url 'register' %}" class="btn btn-primary">Register</a>
+
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+</div>
+
+<footer class="bg-dark text-white text-center py-3 mt-5">
+    <div class="container">
+        <p class="mb-0">
+            © 2025 Marketplace — Django Multi Vendor E-Commerce
+        </p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

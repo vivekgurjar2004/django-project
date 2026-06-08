@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Vendor Dashboard</h1>
+
+<p>
+    Welcome {{ request.user.username }}
+</p>
+
+<a href="{% url 'create-product' %}"
+   class="btn btn-success">
+
+    Add Product
+
+</a>
+
+<a href="{% url 'my-products' %}"
+   class="btn btn-primary">
+
+    My Products
+
+</a>
+
+{% endblock %}

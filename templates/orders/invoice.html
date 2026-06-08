@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoice #{{ order.id }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .invoice-box {
+            max-width: 900px;
+            margin: auto;
+            border: 1px solid #ddd;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .print-btn {
+            margin-top: 25px;
+        }
+
+        @media print {
+            .print-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="invoice-box">
+
+    <div class="header">
+        <div>
+            <h2>Marketplace</h2>
+            <p> Multi Vendor E-Commerce</p>
+        </div>
+
+        <div>
+            <h3>Invoice #{{ order.id }}</h3>
+            <p>Date: {{ order.created_at|date:"d M Y H:i" }}</p>
+            <p>Status: {{ order.status }}</p>
+        </div>
+    </div>
+
+<h4>Customer Details</h4>
+
+<p>
+    <strong>Name:</strong> {{ order.full_name }}<br>
+
+    <strong>Email:</strong> {{ order.user.email }}<br>
+
+    <strong>Phone:</strong> {{ order.phone_number }}
+</p>
+
+<h4>Shipping Address</h4>
+
+<p>
+    {{ order.address }}<br>
+
+    {{ order.city }},
+    {{ order.state }}<br>
+
+    {{ order.pincode }}<br>
+
+    {{ order.country }}
+</p>
+
+    <h4>Order Items</h4>
+
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Qty</th>
+        </tr>
+
+        {% for item in order.items.all %}
+        <tr>
+            <td>{{ item.product_name }}</td>
+            <td>₹{{ item.price }}</td>
+            <td>{{ item.quantity }}</td>
+        </tr>
+        {% endfor %}
+
+        <tr>
+            <td colspan="2" class="text-right">
+                <strong>Total Amount</strong>
+            </td>
+            <td>
+                <strong>₹{{ order.total_price }}</strong>
+            </td>
+        </tr>
+    </table>
+
+    <button onclick="window.print()" class="print-btn">
+        Print / Save as PDF
+    </button>
+
+</div>
+
+</body>
+</html>

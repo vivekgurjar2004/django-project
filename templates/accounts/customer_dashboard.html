@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+
+<h1 class="mb-4">
+    Customer Dashboard
+</h1>
+
+<div class="card shadow mb-4">
+
+    <div class="card-body">
+
+        <h4>
+            Welcome {{ request.user.username }}
+        </h4>
+
+        <p>
+            Manage your profile and orders.
+        </p>
+
+        <a href="{% url 'edit-customer-profile' %}"
+           class="btn btn-primary">
+
+            Edit Profile
+
+        </a>
+
+        <a href="{% url 'my-orders' %}"
+           class="btn btn-success">
+
+            My Orders
+
+        </a>
+
+    </div>
+
+</div>
+
+{% if request.user.customer_profile %}
+
+<div class="card shadow">
+
+    <div class="card-header bg-dark text-white">
+
+        <h4>
+            Profile Details
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <p>
+            <strong>Full Name:</strong>
+            {{ request.user.customer_profile.full_name }}
+        </p>
+
+        <p>
+            <strong>Phone:</strong>
+            {{ request.user.customer_profile.phone_number }}
+        </p>
+
+        <p>
+            <strong>Address:</strong>
+            {{ request.user.customer_profile.address }}
+        </p>
+
+        <p>
+            <strong>City:</strong>
+            {{ request.user.customer_profile.city }}
+        </p>
+
+        <p>
+            <strong>State:</strong>
+            {{ request.user.customer_profile.state }}
+        </p>
+
+        <p>
+            <strong>Pincode:</strong>
+            {{ request.user.customer_profile.pincode }}
+        </p>
+
+        <p>
+            <strong>Country:</strong>
+            {{ request.user.customer_profile.country }}
+        </p>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+</div>
+
+{% endblock %}

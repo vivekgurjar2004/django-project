@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="page-title">My Orders</h1>
+
+<div class="table-wrapper">
+
+<table class="table table-bordered table-hover custom-table">
+
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for order in orders %}
+
+        <tr>
+
+            <td>#{{ order.id }}</td>
+
+            <td>₹{{ order.total_price }}</td>
+
+            <td>
+
+                {% if order.status == "Pending" %}
+                    <span class="badge bg-warning text-dark">Pending</span>
+
+                {% elif order.status == "Processing" %}
+                    <span class="badge bg-info">Processing</span>
+
+                {% elif order.status == "Shipped" %}
+                    <span class="badge bg-primary">Shipped</span>
+
+                {% elif order.status == "Delivered" %}
+                    <span class="badge bg-success">Delivered</span>
+                {% endif %}
+
+            </td>
+
+            <td>
+                {{ order.created_at|date:"d M Y H:i" }}
+            </td>
+
+            <td>
+                <a href="{% url 'order-detail' order.id %}" class="btn btn-primary btn-sm">
+                    View Details
+                </a>
+            </td>
+
+        </tr>
+
+    {% empty %}
+
+        <tr>
+            <td colspan="5" class="text-center">No orders found</td>
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+<style>
+
+/* Background */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e0eafc, #cfdef3);
+    min-height: 100vh;
+}
+
+/* Page title */
+.page-title {
+    text-align: center;
+    margin: 30px 0;
+    font-weight: bold;
+    color: #222;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Table wrapper (3D card effect) */
+.table-wrapper {
+    max-width: 95%;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 16px;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.15),
+        0 6px 6px rgba(0,0,0,0.1);
+
+    transform: perspective(1000px) rotateX(2deg);
+    transition: 0.3s ease;
+}
+
+/* Hover lift */
+.table-wrapper:hover {
+    transform: perspective(1000px) rotateX(0deg) translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* Table styling */
+.custom-table {
+    margin: 0;
+    background: white;
+}
+
+/* Header */
+.custom-table thead {
+    background: #111;
+    color: white;
+}
+
+/* Row hover */
+.custom-table tbody tr {
+    transition: 0.2s;
+}
+
+.custom-table tbody tr:hover {
+    background: #f2f2f2;
+    transform: scale(1.01);
+}
+
+/* Badges */
+.badge {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* Buttons */
+.btn-primary {
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+</style>
+
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Shopping Cart</h1>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Qty</th>
+        <th>Action</th>
+    </tr>
+
+    {% for key, item in cart.items %}
+
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>₹{{ item.price }}</td>
+            <td>{{ item.qty }}</td>
+            <td>
+                <a href="{% url 'remove-from-cart' key %}"
+                   class="btn btn-danger btn-sm">
+                    Remove
+                </a>
+            </td>
+        </tr>
+
+    {% empty %}
+
+        <tr>
+            <td colspan="4" class="text-center">
+                Cart is empty
+            </td>
+        </tr>
+
+    {% endfor %}
+
+</table>
+
+<div class="card p-3 mb-3">
+
+    <h4>Apply Coupon</h4>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="row">
+            <div class="col-md-8">
+                <input
+                    type="text"
+                    name="coupon_code"
+                    class="form-control"
+                    placeholder="Enter Coupon Code">
+            </div>
+
+            <div class="col-md-4">
+                <button
+                    type="submit"
+                    class="btn btn-primary w-100">
+                    Apply Coupon
+                </button>
+            </div>
+        </div>
+
+    </form>
+
+</div>
+
+<hr>
+
+<h4>Subtotal: ₹{{ total }}</h4>
+
+{% if discount > 0 %}
+
+    <div class="alert alert-success">
+        Coupon Applied! Discount: ₹{{ discount }}
+    </div>
+
+    <h3 class="text-success">
+        Final Total: ₹{{ final_total }}
+    </h3>
+
+{% else %}
+
+    <h3>
+        Final Total: ₹{{ total }}
+    </h3>
+
+{% endif %}
+
+<a href="{% url 'checkout' %}"
+   class="btn btn-success mt-3">
+    Checkout
+</a>
+
+{% endblock %}

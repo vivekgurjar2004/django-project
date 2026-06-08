@@ -1,0 +1,215 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- HERO SECTION (LIKE FASHION TEMPLATE) -->
+<div class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1>New Season Arrivals</h1>
+            <p>Discover the latest products with best prices from top vendors</p>
+            <a href="{% url 'product-list' %}" class="hero-btn">Shop Now</a>
+        </div>
+    </div>
+</div>
+
+<!-- CATEGORY STRIP -->
+<div class="container mt-4">
+    <div class="category-strip">
+
+        <div class="cat-box">Electronics</div>
+        <div class="cat-box">Fashion</div>
+        <div class="cat-box">Home</div>
+        <div class="cat-box">Accessories</div>
+        <div class="cat-box">Shoes</div>
+
+    </div>
+</div>
+
+<!-- USER INFO (YOUR CODE KEPT) -->
+{% if request.user.is_authenticated %}
+<div class="container mt-4">
+    <div class="user-info">
+        Welcome, <b>{{ request.user.username }}</b>
+        <span class="role">{{ request.user.role }}</span>
+    </div>
+</div>
+{% endif %}
+
+<!-- PRODUCTS SECTION (REAL DATA) -->
+<div class="container mt-4">
+
+    <h4 class="section-title">Featured Products</h4>
+
+    <div class="product-grid">
+
+        {% for product in products %}
+
+        <div class="product-card">
+
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="">
+            {% else %}
+                <div class="img-placeholder"></div>
+            {% endif %}
+
+            <h6>{{ product.name }}</h6>
+            <p class="price">₹{{ product.price }}</p>
+
+            <a href="{% url 'product-detail' product.id %}" class="btn-view">
+                View Product
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+</div>
+
+<!-- STYLE (REAL FASHION ECOMMERCE LOOK) -->
+<style>
+
+/* GLOBAL */
+body {
+    background: #fff;
+    font-family: Arial, sans-serif;
+}
+
+/* HERO */
+.hero-section {
+    height: 420px;
+    background: url('https://images.unsplash.com/photo-1521334884684-d80222895322') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    color: white;
+    position: relative;
+}
+
+.hero-section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+}
+
+.hero-content {
+    position: relative;
+    max-width: 500px;
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    font-weight: bold;
+}
+
+.hero-content p {
+    margin: 10px 0;
+    opacity: 0.9;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: white;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+/* CATEGORY */
+.category-strip {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+}
+
+.cat-box {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cat-box:hover {
+    background: black;
+    color: white;
+}
+
+/* USER */
+.user-info {
+    background: #f7f7f7;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.role {
+    float: right;
+    background: black;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+/* SECTION TITLE */
+.section-title {
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* PRODUCT GRID */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* PRODUCT CARD */
+.product-card {
+    border: 1px solid #eee;
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transform: translateY(-3px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.img-placeholder {
+    width: 100%;
+    height: 180px;
+    background: #eee;
+}
+
+.price {
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+/* BUTTON */
+.btn-view {
+    display: inline-block;
+    padding: 8px 12px;
+    background: black;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+</style>
+
+{% endblock %}
